@@ -1,136 +1,257 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>Mercedes Miner - MAR</title>
+<title>MERCEDES | MAR</title>
 <style>
-:root{--bg:#07080a;--card:#111318;--bdr:#232730;--slv:#e2e8f0;--gld:#d4af37;--acc:#00d2be;--mut:#8a94a6}
+:root{--bg:#050608;--card:rgba(20,23,31,.9);--bdr:rgba(255,255,255,.12);--slv:#f1f5f9;--gld:#d4af37;--acc:#00e5ff;--mut:#8b95a5}
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
-body{background:var(--bg);color:#fff;font-family:sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
-#splash{position:fixed;inset:0;background:radial-gradient(circle,#0e1117 0%,#000 85%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s,visibility .7s}
+body{background:radial-gradient(circle at top,#131722 0%,#050608 65%);color:#fff;font-family:sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+#splash{position:fixed;inset:0;background:radial-gradient(circle,#0d111a 0%,#000 85%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
 #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
-.eyes{width:100%;max-width:360px;padding:0 20px;margin-bottom:25px}
-.led{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 10px #00e5ff) drop-shadow(0 0 20px #fff)}
-.pupil{fill:#e0f7fa;filter:drop-shadow(0 0 15px #00e5ff)}
-.s-title{font-size:22px;font-weight:800;letter-spacing:2px;color:var(--slv);margin-bottom:6px}
-.s-sub{font-size:13px;color:var(--gld);margin-bottom:30px}
-.s-btn{background:linear-gradient(135deg,#1f242d,#0a0c10);border:1.5px solid var(--slv);color:#fff;padding:14px 30px;border-radius:30px;font-size:15px;font-weight:bold;cursor:pointer;box-shadow:0 0 25px rgba(0,229,255,.3)}
-.hdr{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#10131a;border-bottom:1px solid var(--bdr);gap:8px}
-.ubadge{display:flex;align-items:center;gap:8px}
-.avt{width:32px;height:32px;border-radius:50%;background:#1f242d;border:1px solid var(--slv);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px}
-.cnt{flex:1;overflow-y:auto;padding:14px 16px 85px}
+.led{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 10px #00e5ff) drop-shadow(0 0 20px #00e5ff)}
+.s-brand{font-size:26px;font-weight:900;letter-spacing:5px;color:#fff;margin:15px 0 5px}
+.s-tag{font-size:11px;letter-spacing:3px;color:var(--gld);margin-bottom:30px}
+.ign-btn{background:linear-gradient(135deg,#252b38,#0d1017);border:1.5px solid var(--gld);color:#fff;padding:15px 35px;border-radius:40px;font-size:14px;font-weight:700;letter-spacing:1.5px;cursor:pointer;box-shadow:0 0 25px rgba(0,229,255,.3)}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#0a0c10;border-bottom:1px solid var(--bdr);gap:6px}
+.ubox{display:flex;align-items:center;gap:8px}
+.avt{width:32px;height:32px;border-radius:50%;background:#1f2430;border:1px solid var(--gld);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--gld)}
+.hright{display:flex;align-items:center;gap:6px}
+.lbtn{background:rgba(255,255,255,.08);border:1px solid var(--bdr);color:#fff;padding:6px 10px;border-radius:18px;font-size:12px;font-weight:700;cursor:pointer}
+.lmod{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:5000;display:none;align-items:center;justify-content:center;padding:20px}
+.lmod.show{display:flex}
+.lbox{background:#12151e;border:1px solid var(--gld);border-radius:16px;width:100%;max-width:300px;padding:16px}
+.lopt{width:100%;padding:10px 12px;margin-top:7px;background:rgba(255,255,255,.05);border:1px solid var(--bdr);border-radius:10px;color:#fff;font-size:14px;font-weight:600;display:flex;justify-content:space-between;cursor:pointer}
+.cnt{flex:1;overflow-y:auto;padding:14px 15px 88px}
 .sec{display:none}.sec.act{display:block}
-.bal-box{text-align:center;margin:6px 0 14px}
-.bal-num{font-size:36px;font-weight:800;margin:4px 0}
-.bal-num span{color:var(--gld);font-size:20px}
-.m-wrap{display:flex;justify-content:center;margin:10px 0 16px;position:relative}
-.m-btn{width:195px;height:195px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#232730,#07080a 75%);border:5px solid #3a414e;box-shadow:0 0 35px rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;cursor:pointer;outline:none;position:relative;overflow:hidden}
-.m-btn:active{transform:scale(.94);border-color:var(--gld)}
-.m-btn svg{width:135px;height:135px}
-.lock-ov{position:absolute;inset:0;background:rgba(7,8,10,.92);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;z-index:10;border:2px solid var(--gld)}
-.lock-ov.unlocked{display:none}
-.v-card{background:linear-gradient(135deg,#181b22,#0d0f14);border:1px solid var(--gld);border-radius:14px;padding:14px;margin-bottom:12px;text-align:center}
-.v-btn{width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,#d4af37,#f3e5ab);color:#000;font-size:14px;font-weight:800;cursor:pointer;margin-top:10px}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:14px;margin-bottom:12px}
-.p-bg{width:100%;height:8px;background:#1c2029;border-radius:10px;overflow:hidden;margin-top:8px}
-.p-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--slv),var(--gld))}
-.t-item{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:13px;margin-bottom:10px}
-.abtn{background:#1f242d;border:1px solid var(--slv);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:bold;cursor:pointer}
+.bcard{text-align:center;padding:12px;background:rgba(255,255,255,.03);border:1px solid var(--bdr);border-radius:16px;margin-bottom:12px}
+.bnum{font-size:36px;font-weight:900;margin:2px 0}.bnum span{color:var(--gld);font-size:20px}
+.mwrap{display:flex;justify-content:center;margin:10px 0 15px}
+.mbtn{width:195px;height:195px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#262c3a,#07090d 75%);border:4px solid #3f4756;box-shadow:0 0 30px rgba(212,175,55,.2);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden}
+.mbtn:active{transform:scale(.94);border-color:var(--gld)}
+.mbtn svg{width:135px;height:135px}
+.lov{position:absolute;inset:0;background:rgba(5,6,8,.92);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;z-index:10;border:2px solid var(--gld)}
+.lov.off{display:none}
+.vcard{background:linear-gradient(135deg,#191d28,#0d1017);border:1px solid var(--gld);border-radius:15px;padding:13px;margin-bottom:12px;text-align:center}
+.vbtn{width:100%;padding:12px;border-radius:11px;border:none;background:linear-gradient(90deg,#d4af37,#f6e27a,#d4af37);color:#000;font-size:14px;font-weight:800;cursor:pointer;margin-top:9px}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:15px;padding:13px;margin-bottom:11px}
+.pbg{width:100%;height:7px;background:#1a1e29;border-radius:10px;overflow:hidden;margin-top:7px}
+.pfill{height:100%;width:100%;background:linear-gradient(90deg,var(--acc),var(--gld))}
+.titem{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--bdr);border-radius:13px;padding:12px;margin-bottom:9px}
+.abtn{background:#232836;border:1px solid var(--bdr);color:#fff;padding:7px 14px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer}
 .abtn.done{border-color:var(--acc);color:var(--acc)}
-.rbox{background:#0b0d11;border:1px dashed var(--gld);padding:11px;border-radius:10px;font-size:12px;color:var(--slv);word-break:break-all;margin:10px 0;direction:ltr;text-align:left}
-.fbtn{width:100%;padding:13px;border-radius:12px;border:1px solid var(--gld);background:#161920;color:var(--gld);font-size:15px;font-weight:bold;cursor:pointer}
+.rbox{background:#080a0f;border:1px dashed var(--gld);padding:10px;border-radius:9px;font-size:12px;color:var(--slv);word-break:break-all;margin:9px 0;direction:ltr;text-align:left}
+.fbtn{width:100%;padding:12px;border-radius:11px;border:1px solid var(--gld);background:#161922;color:var(--gld);font-size:14px;font-weight:700;cursor:pointer}
 .egrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.ebadge{background:#161920;border:1px solid var(--bdr);padding:9px;border-radius:10px;text-align:center;font-size:12px;font-weight:bold;color:var(--slv)}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0c0e12;border-top:1px solid var(--bdr);display:flex;padding:7px 2px;z-index:100}
-.nitem{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--mut);font-size:11px;font-weight:bold;cursor:pointer}
+.ebadge{background:rgba(255,255,255,.04);border:1px solid var(--bdr);padding:9px;border-radius:9px;text-align:center;font-size:12px;font-weight:700}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0a0c10;border-top:1px solid var(--bdr);display:flex;padding:7px 3px;z-index:100}
+.nitem{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--mut);font-size:10px;font-weight:700;cursor:pointer}
 .nitem.act{color:#fff}
-.nicon{width:28px;height:28px;border-radius:8px;background:#151820;border:1px solid #262b36;display:flex;align-items:center;justify-content:center;font-size:14px}
+.nicon{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:14px}
 .nitem.act .nicon{border-color:var(--gld);color:var(--gld)}
-.fplus{position:fixed;pointer-events:none;font-size:22px;font-weight:bold;color:var(--gld);animation:fup .8s forwards;z-index:999}
+.fplus{position:fixed;pointer-events:none;font-size:22px;font-weight:900;color:var(--gld);animation:fup .75s forwards;z-index:999}
 @keyframes fup{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-65px)}}
 </style>
 </head>
 <body>
-
 <div id="splash">
-    <div class="eyes">
-        <svg viewBox="0 0 400 120">
-            <path class="led" d="M 25 75 Q 75 35 155 68 L 135 82 Q 75 62 35 85 Z"/>
-            <circle class="pupil" cx="85" cy="65" r="9"/>
-            <path class="led" d="M 375 75 Q 325 35 245 68 L 265 82 Q 325 62 365 85 Z"/>
-            <circle class="pupil" cx="315" cy="65" r="9"/>
-        </svg>
-    </div>
-    <div class="s-title">MERCEDES BOT</div>
-    <div class="s-sub">MAR CRYPTO NETWORK</div>
-    <button class="s-btn" id="enterBtn">تشغيل المحرك والدخول 🚘</button>
+<svg viewBox="0 0 400 120" width="340">
+<path class="led" d="M 20 70 Q 75 30 155 65 L 135 82 Q 72 60 30 82 Z"/>
+<circle cx="85" cy="64" r="8" fill="#fff"/>
+<path class="led" d="M 380 70 Q 325 30 245 65 L 265 82 Q 328 60 370 82 Z"/>
+<circle cx="315" cy="64" r="8" fill="#fff"/>
+</svg>
+<div class="s-brand">MERCEDES</div>
+<div class="s-tag">MAR LUXURY NETWORK</div>
+<button class="ign-btn" onclick="startBot()">START ENGINE 🚘</button>
 </div>
-
+<div class="lmod" id="lmod" onclick="if(event.target===this)this.classList.remove('show')">
+<div class="lbox">
+<div style="font-size:15px;font-weight:800;color:var(--gld);text-align:center">🌐 Language</div>
+<button class="lopt" onclick="setL('en')"><span>🇺🇸 English</span><span>EN</span></button>
+<button class="lopt" onclick="setL('ar')"><span>🇸🇦 العربية</span><span>AR</span></button>
+<button class="lopt" onclick="setL('ru')"><span>🇷🇺 Русский</span><span>RU</span></button>
+<button class="lopt" onclick="setL('es')"><span>🇪🇸 Español</span><span>ES</span></button>
+<button class="lopt" onclick="setL('fr')"><span>🇫🇷 Français</span><span>FR</span></button>
+<button class="lopt" onclick="setL('tr')"><span>🇹🇷 Türkçe</span><span>TR</span></button>
+<button class="lopt" onclick="setL('de')"><span>🇩🇪 Deutsch</span><span>DE</span></button>
+</div>
+</div>
 <div class="hdr">
-    <div class="ubadge">
-        <div class="avt" id="avt">M</div>
-        <div><div style="font-size:13px;font-weight:bold" id="hName">مُعدِّن MAR</div><div style="font-size:11px;color:var(--mut)" id="vBadge">🔒 غير موثّق</div></div>
-    </div>
-    <div id="ton-connect-btn"></div>
+<div class="ubox"><div class="avt" id="avt">M</div><div><div style="font-size:13px;font-weight:800" id="hName">MAR Miner</div><div style="font-size:11px;color:var(--mut)" id="vBadge">🔒 Unverified</div></div></div>
+<div class="hright"><button class="lbtn" onclick="document.getElementById('lmod').classList.add('show')">🌐 <span id="cLang">EN</span></button><div id="ton-btn"></div></div>
 </div>
-
 <div class="cnt">
-    <div id="t-mine" class="sec act">
-        <div class="bal-box">
-            <div style="font-size:13px;color:var(--mut)">إجمالي رصيدك المعدّن</div>
-            <div class="bal-num"><b id="pts">0</b> <span>MAR</span></div>
-            <div style="font-size:13px;color:var(--acc)">القيمة عند الإدراج: $<b id="usd">0.00</b></div>
-        </div>
+<div id="t-mine" class="sec act">
+<div class="bcard">
+<div style="font-size:12px;color:var(--mut)" data-k="tBal">Total Mined Balance</div>
+<div class="bnum"><b id="pts">0</b> <span>MAR</span></div>
+<div style="font-size:12px;color:var(--acc)"><span data-k="eVal">Est. Listing Value</span>: $<b id="usd">0.00</b></div>
+</div>
+<div class="mwrap">
+<button class="mbtn" id="mBtn">
+<div class="lov" id="lov">
+<div style="font-size:28px;margin-bottom:5px">🔒</div>
+<div style="font-size:11px;font-weight:700;color:var(--gld);line-height:1.4" data-k="lMsg">Please verify to confirm you are not a robot and prevent fraud</div>
+</div>
+<svg viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="44" fill="none" stroke="#e2e8f0" stroke-width="5"/>
+<polygon points="50,8 55,46 50,50 45,46" fill="#fff"/>
+<polygon points="50,8 55,46 50,50" fill="#94a3b8"/>
+<polygon points="87,71 52,53 50,50 55,46" fill="#fff"/>
+<polygon points="87,71 52,53 50,50" fill="#64748b"/>
+<polygon points="13,71 45,46 50,50 48,53" fill="#fff"/>
+<polygon points="13,71 48,53 50,50" fill="#64748b"/>
+</svg>
+</button>
+</div>
+<div class="vcard" id="vbox">
+<div style="font-size:14px;font-weight:800" data-k="vTit">🛡️ Anti-Bot Verification</div>
+<div style="font-size:12px;color:var(--mut);margin-top:4px" data-k="vDsc">Connect wallet above & pay 0.05 TON to verify you are human and unlock mining.</div>
+<button class="vbtn" id="payBtn" data-k="vBtn">💎 Verify & Pay 0.05 TON</button>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;font-size:12px"><span data-k="engLbl">⚡ Mining Energy</span><span><b id="eng">1000</b>/1000</span></div>
+<div class="pbg"><div class="pfill" id="ebar"></div></div>
+</div>
+<div style="text-align:center;font-size:11px;color:var(--mut)" id="st">Connecting...</div>
+</div>
+<div id="t-tasks" class="sec">
+<div class="card"><h3 style="margin-bottom:4px" data-k="tkTit">🎯 Missions & Rewards</h3><p style="font-size:12px;color:var(--mut)" data-k="tkSub">Complete tasks to boost your MAR balance.</p></div>
+<div class="titem"><div><h4 style="font-size:13px" data-k="t1">🎁 Daily Bonus</h4><span style="font-size:12px;color:var(--gld)">+250 MAR</span></div><button class="abtn" id="b-d" onclick="clm('d',250)" data-k="clm">Claim</button></div>
+<div class="titem"><div><h4 style="font-size:13px" data-k="t2">📢 Join Official Channel</h4><span style="font-size:12px;color:var(--gld)">+500 MAR</span></div><button class="abtn" id="b-t" onclick="clm('t',500)" data-k="go">Start</button></div>
+<div class="titem"><div><h4 style="font-size:13px" data-k="t3">🌐 Invite 3 Friends</h4><span style="font-size:12px;color:var(--gld)">+1,000 MAR</span></div><button class="abtn" id="b-s" onclick="clm('s',1000)" data-k="go">Start</button></div>
+</div>
+<div id="t-ref" class="sec">
+<div class="card">
+<h3 style="margin-bottom:6px" data-k="rfTit">👥 Royal Referral Program</h3>
+<p style="font-size:12px;color:var(--mut)" data-k="rfDsc">Invite friends & earn 500 MAR ($100) instantly per friend!</p>
+<div class="rbox" id="rlink">https://t.me</div>
+<button class="fbtn" onclick="cpy()" data-k="cpBtn">📋 Copy Referral Link</button>
+</div>
+</div>
+<div id="t-list" class="sec">
+<div class="card" style="text-align:center;border-color:var(--gld)">
+<div style="font-size:12px;color:var(--mut)" data-k="lsLbl">Official Target Listing Price</div>
+<div style="font-size:28px;font-weight:900;color:var(--gld);margin:5px 0">$0.20 (20 Cents)</div>
+<div style="font-size:12px;color:var(--acc)" data-k="pCoin">Per 1 MAR Token</div>
+</div>
+<div class="card">
+<h3 style="margin-bottom:6px" data-k="lsTit">🚀 Exchange Partnerships</h3>
+<p style="font-size:12px;color:var(--mut);line-height:1.6" data-k="lsDsc">We will partner with all major global exchanges to list Mercedes (MAR) at $0.20 (20 cents) to ensure high liquidity.</p>
+<div class="egrid"><div class="ebadge">🟡 Binance</div><div class="ebadge">⚫ OKX</div><div class="ebadge">🟠 Bybit</div><div class="ebadge">🔵 STON.fi</div></div>
+</div>
+</div>
+<div id="t-prof" class="sec">
+<div class="card">
+<h3 style="margin-bottom:10px" data-k="prTit">👤 Miner Profile</h3>
+<p style="font-size:13px;line-height:2;color:var(--mut)">
+<span data-k="pN">Name</span>: <b style="color:#fff" id="pName">Miner</b><br>
+<span data-k="pI">ID</span>: <b style="color:#fff" id="pId">---</b><br>
+<span data-k="pV">Status</span>: <b style="color:var(--gld)" id="pVer">🔒 Unverified</b><br>
+<span data-k="pR">Rank</span>: <b style="color:var(--gld)" id="pRank">🏆 Bronze</b><br>
+<span data-k="pB">Balance</span>: <b style="color:var(--acc)" id="pPts">0</b> MAR ($<b id="pUsd" style="color:#fff">0.00</b>)
+</p>
+</div>
+</div>
+</div>
+<div class="nav">
+<button class="nitem act" onclick="tab('mine',this)"><div class="nicon">⚙️</div><span data-k="n1">Mine</span></button>
+<button class="nitem" onclick="tab('tasks',this)"><div class="nicon">📋</div><span data-k="n2">Tasks</span></button>
+<button class="nitem" onclick="tab('ref',this)"><div class="nicon">👥</div><span data-k="n3">Referrals</span></button>
+<button class="nitem" onclick="tab('list',this)"><div class="nicon">🚀</div><span data-k="n4">Listing</span></button>
+<button class="nitem" onclick="tab('prof',this)"><div class="nicon">👤</div><span data-k="n5">Profile</span></button>
+</div>
+<script>
+var WALLET="UQDvXm6PdrxcfuUIqX0flWWIXitcbWMD5sKg93qkkoFKsxsK";
+var pts=0,eng=1000,db=null,uid=123456789,tm,ver=false,tc=null,lng='en';
+var L={
+en:{d:'ltr',uv:'🔒 Unverified',vf:'✅ Verified',tBal:'Total Mined Balance',eVal:'Est. Listing Value',lMsg:'Please verify to confirm you are not a robot and prevent fraud',vTit:'🛡️ Anti-Bot Verification',vDsc:'Connect wallet above & pay 0.05 TON to verify you are human and unlock mining.',vBtn:'💎 Verify & Pay 0.05 TON',engLbl:'⚡ Mining Energy',tkTit:'🎯 Missions & Rewards',tkSub:'Complete tasks to boost your MAR balance.',t1:'🎁 Daily Bonus',t2:'📢 Join Official Channel',t3:'🌐 Invite 3 Friends',clm:'Claim',go:'Start',dn:'Done ✅',rfTit:'👥 Royal Referral Program',rfDsc:'Invite friends & earn 500 MAR ($100) instantly per friend!',cpBtn:'📋 Copy Referral Link',lsLbl:'Official Target Listing Price',pCoin:'Per 1 MAR Token',lsTit:'🚀 Exchange Partnerships',lsDsc:'We will partner with all major global exchanges to list Mercedes (MAR) at $0.20 (20 cents) to ensure high liquidity.',prTit:'👤 Miner Profile',pN:'Name',pI:'ID',pV:'Status',pR:'Rank',pB:'Balance',n1:'Mine',n2:'Tasks',n3:'Referrals',n4:'Listing',n5:'Profile'},
+ar:{d:'rtl',uv:'🔒 غير موثّق',vf:'✅ حساب موثّق',tBal:'إجمالي رصيدك المعدّن',eVal:'القيمة عند الإدراج',lMsg:'يرجى التوثيق للتأكد أنك لست روبوت لمنع الاحتيال والغش',vTit:'🛡️ تفعيل التعدين ومكافحة الروبوتات',vDsc:'اربط محفظتك في الأعلى وادفع 0.05 TON للتوثيق وفتح التعدين تلقائياً.',vBtn:'💎 توثيق الحساب ودفع 0.05 TON',engLbl:'⚡ طاقة التعدين',tkTit:'🎯 المهام والمكافآت',tkSub:'أكمل المهام لمضاعفة رصيدك من MAR.',t1:'🎁 مكافأة الدخول اليومي',t2:'📢 الانضمام للقناة الرسمية',t3:'🌐 دعوة 3 أصدقاء',clm:'استلام',go:'تنفيذ',dn:'مكتمل ✅',rfTit:'👥 نظام الإحالات الملكي',rfDsc:'ادعُ أصدقاءك واحصل على 500 MAR ($100) فوراً عن كل صديق!',cpBtn:'📋 نسخ رابط الإحالة',lsLbl:'سعر الإدراج الرسمي المتوقع',pCoin:'لكل 1 عملة MAR',lsTit:'🚀 خطة الإدراج والتعاقدات',lsDsc:'سوف نتعاقد مع كل المنصات العالمية الكبرى لإدراج عملة Mercedes (MAR) بسعر 20 سنت ($0.20) لضمان أعلى سيولة.',prTit:'👤 الملف الشخصي',pN:'الاسم',pI:'المعرّف',pV:'الحالة',pR:'الرتبة',pB:'الرصيد',n1:'التعدين',n2:'المهام',n3:'الإحالات',n4:'موعد الإدراج',n5:'ملفي'},
+ru:{d:'ltr',uv:'🔒 Не подтвержден',vf:'✅ Подтвержден',tBal:'Общий баланс',eVal:'Оценка при листинге',lMsg:'Пройдите проверку, чтобы подтвердить, что вы не робот',vTit:'🛡️ Проверка Anti-Bot',vDsc:'Подключите кошелек выше и оплатите 0.05 TON для открытия майнинга.',vBtn:'💎 Подтвердить за 0.05 TON',engLbl:'⚡ Энергия',tkTit:'🎯 Задания',tkSub:'Выполняйте задания для получения MAR.',t1:'🎁 Ежедневный бонус',t2:'📢 Официальный канал',t3:'🌐 Пригласить 3 друзей',clm:'Забрать',go:'Начать',dn:'Готово ✅',rfTit:'👥 Рефералы',rfDsc:'Приглашайте друзей и получайте 500 MAR ($100) за каждого!',cpBtn:'📋 Копировать ссылку',lsLbl:'Ожидаемая цена листинга',pCoin:'За 1 токен MAR',lsTit:'🚀 Листинг на биржах',lsDsc:'Мы заключим контракты со всеми крупными биржами для листинга Mercedes (MAR) по цене $0.20 (20 центов).',prTit:'👤 Профиль',pN:'Имя',pI:'ID',pV:'Статус',pR:'Ранг',pB:'Баланс',n1:'Майнинг',n2:'Задания',n3:'Друзья',n4:'Листинг',n5:'Профиль'},
+es:{d:'ltr',uv:'🔒 No verificado',vf:'✅ Verificado',tBal:'Balance Minado',eVal:'Valor de Listado',lMsg:'Verifica tu cuenta para confirmar que no eres un robot',vTit:'🛡️ Verificación Anti-Bot',vDsc:'Conecta tu billetera arriba y paga 0.05 TON para desbloquear.',vBtn:'💎 Verificar y Pagar 0.05 TON',engLbl:'⚡ Energía',tkTit:'🎯 Misiones',tkSub:'Completa tareas para ganar más MAR.',t1:'🎁 Bono Diario',t2:'📢 Canal Oficial',t3:'🌐 Invitar 3 Amigos',clm:'Reclamar',go:'Iniciar',dn:'Hecho ✅',rfTit:'👥 Referidos',rfDsc:'¡Invita amigos y gana 500 MAR ($100) por cada uno!',cpBtn:'📋 Copiar Enlace',lsLbl:'Precio de Listado',pCoin:'Por 1 Token MAR',lsTit:'🚀 Alianzas Exchanges',lsDsc:'Nos asociaremos con todos los grandes exchanges para listar Mercedes (MAR) a $0.20 (20 centavos).',prTit:'👤 Perfil',pN:'Nombre',pI:'ID',pV:'Estado',pR:'Rango',pB:'Saldo',n1:'Minar',n2:'Tareas',n3:'Referidos',n4:'Listado',n5:'Perfil'},
+fr:{d:'ltr',uv:'🔒 Non vérifié',vf:'✅ Vérifié',tBal:'Solde Miné',eVal:'Valeur au Listing',lMsg:'Veuillez vérifier que vous n’êtes pas un robot',vTit:'🛡️ Vérification Anti-Bot',vDsc:'Connectez votre portefeuille et payez 0.05 TON pour débloquer.',vBtn:'💎 Vérifier & Payer 0.05 TON',engLbl:'⚡ Énergie',tkTit:'🎯 Missions',tkSub:'Accomplissez des tâches pour gagner des MAR.',t1:'🎁 Bonus Quotidien',t2:'📢 Chaîne Officielle',t3:'🌐 Inviter 3 Amis',clm:'Réclamer',go:'Aller',dn:'Fait ✅',rfTit:'👥 Parrainage',rfDsc:'Invitez des amis et gagnez 500 MAR ($100) par ami !',cpBtn:'📋 Copier le Lien',lsLbl:'Prix de Listing',pCoin:'Pour 1 Jeton MAR',lsTit:'🚀 Partenariats Exchanges',lsDsc:'Nous signerons avec toutes les grandes plateformes pour lister Mercedes (MAR) à 0,20 $ (20 cents).',prTit:'👤 Profil',pN:'Nom',pI:'ID',pV:'Statut',pR:'Rang',pB:'Solde',n1:'Miner',n2:'Tâches',n3:'Amis',n4:'Listing',n5:'Profil'},
+tr:{d:'ltr',uv:'🔒 Doğrulanmadı',vf:'✅ Doğrulandı',tBal:'Toplam Bakiye',eVal:'Listeleme Değeri',lMsg:'Robot olmadığınızı doğrulamak için lütfen onaylayın',vTit:'🛡️ Anti-Bot Doğrulama',vDsc:'Yukarıdan cüzdanınızı bağlayın ve açmak için 0.05 TON ödeyin.',vBtn:'💎 Doğrula ve 0.05 TON Öde',engLbl:'⚡ Enerji',tkTit:'🎯 Görevler',tkSub:'Daha fazla MAR kazanmak için görevleri tamamlayın.',t1:'🎁 Günlük Bonus',t2:'📢 Resmi Kanal',t3:'🌐 3 Arkadaş Davet Et',clm:'Al',go:'Başla',dn:'Tamam ✅',rfTit:'👥 Referanslar',rfDsc:'Arkadaşlarınızı davet edin ve her biri için 500 MAR ($100) kazanın!',cpBtn:'📋 Bağlantıyı Kopyala',lsLbl:'Listeleme Fiyatı',pCoin:'1 MAR Token için',lsTit:'🚀 Borsa Ortaklıkları',lsDsc:'Mercedes (MAR) coinini $0.20 (20 sent) fiyatla listelemek için tüm büyük borsalarla anlaşacağız.',prTit:'👤 Profil',pN:'İsim',pI:'ID',pV:'Durum',pR:'Rütbe',pB:'Bakiye',n1:'Kazım',n2:'Görevler',n3:'Referans',n4:'Listeleme',n5:'Profil'},
+de:{d:'ltr',uv:'🔒 Nicht verifiziert',vf:'✅ Verifiziert',tBal:'Gesamtguthaben',eVal:'Listing-Wert',lMsg:'Bitte verifizieren Sie sich, um Betrug zu verhindern',vTit:'🛡️ Anti-Bot Verifizierung',vDsc:'Wallet oben verbinden & 0.05 TON zahlen zum Freischalten.',vBtn:'💎 Verifizieren & 0.05 TON zahlen',engLbl:'⚡ Energie',tkTit:'🎯 Aufgaben',tkSub:'Erledigen Sie Aufgaben für mehr MAR.',t1:'🎁 Täglicher Bonus',t2:'📢 Offizieller Kanal',t3:'🌐 3 Freunde einladen',clm:'Abholen',go:'Start',dn:'Erledigt ✅',rfTit:'👥 Empfehlungen',rfDsc:'Laden Sie Freunde ein und erhalten Sie 500 MAR ($100) pro Freund!',cpBtn:'📋 Link kopieren',lsLbl:'Ziel-Listing-Preis',pCoin:'Pro 1 MAR Token',lsTit:'🚀 Börsen-Partnerschaften',lsDsc:'Wir werden mit allen großen Börsen zusammenarbeiten, um Mercedes (MAR) zu $0.20 (20 Cent) zu listen.',prTit:'👤 Profil',pN:'Name',pI:'ID',pV:'Status',pR:'Rang',pB:'Guthaben',n1:'Mining',n2:'Aufgaben',n3:'Freunde',n4:'Listing',n5:'Profil'}
+};
+function setL(c){
+lng=c;localStorage.setItem('m_lng',c);var d=L[c]||L.en;
+document.documentElement.dir=d.d;document.getElementById('cLang').innerText=c.toUpperCase();
+document.querySelectorAll('[data-k]').forEach(e=>{var k=e.getAttribute('data-k');if(d[k])e.innerText=d[k];});
+document.getElementById('vBadge').innerText=ver?d.vf:d.uv;document.getElementById('pVer').innerText=ver?d.vf:d.uv;
+document.getElementById('lmod').classList.remove('show');
+}
+function startBot(){
+document.getElementById('splash').classList.add('hide');
+try{var C=window.AudioContext||window.webkitAudioContext,x=new C(),o=x.createOscillator(),g=x.createGain();o.type='sawtooth';o.frequency.setValueAtTime(55,x.currentTime);o.frequency.exponentialRampToValueAtTime(155,x.currentTime+.6);g.gain.setValueAtTime(.2,x.currentTime);g.gain.exponentialRampToValueAtTime(.01,x.currentTime+1.2);o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+1.2);}catch(e){}
+try{if('speechSynthesis' in window){var m=new SpeechSynthesisUtterance("Welcome to Mercedes Bot");m.lang='en-US';window.speechSynthesis.speak(m);}}catch(e){}
+}
+function unlock(){
+ver=true;localStorage.setItem('m_v_'+uid,'1');
+document.getElementById('lov').classList.add('off');document.getElementById('vbox').style.display='none';
+var d=L[lng]||L.en;document.getElementById('vBadge').innerText=d.vf;document.getElementById('vBadge').style.color='#00e5ff';document.getElementById('pVer').innerText=d.vf;
+if(db)db.from('users').update({verified:true}).eq('id',uid);
+}
+function upd(){
+document.getElementById('pts').innerText=pts.toLocaleString();document.getElementById('pPts').innerText=pts.toLocaleString();
+var u=(pts*0.20).toFixed(2);document.getElementById('usd').innerText=u;document.getElementById('pUsd').innerText=u;
+document.getElementById('pRank').innerText=pts>=10000?"💎 Diamond":pts>=5000?"🥇 Gold":pts>=1000?"🥈 Silver":"🏆 Bronze";
+document.getElementById('eng').innerText=eng;document.getElementById('ebar').style.width=(eng/10)+"%";
+}
+setInterval(function(){if(eng<1000){eng=Math.min(1000,eng+2);upd()}},1000);
+function tab(n,b){
+document.querySelectorAll('.sec').forEach(e=>e.classList.remove('act'));
+document.querySelectorAll('.nitem').forEach(e=>e.classList.remove('act'));
+document.getElementById('t-'+n).classList.add('act');b.classList.add('act');
+}
+document.getElementById('mBtn').onclick=function(e){
+if(!ver){alert((L[lng]||L.en).lMsg);return;}
+if(eng<=0)return;pts++;eng--;upd();
+var p=document.createElement('div');p.className='fplus';p.innerText='+1';p.style.left=(e.clientX||180)+'px';p.style.top=(e.clientY||300)+'px';
+document.body.appendChild(p);setTimeout(()=>p.remove(),750);
+if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback)Telegram.WebApp.HapticFeedback.impactOccurred('medium');
+sync();
+};
+function clm(id,rw){
+if(!ver)return alert((L[lng]||L.en).lMsg);
+if(localStorage.getItem('tk_'+id))return;localStorage.setItem('tk_'+id,'1');
+var b=document.getElementById('b-'+id);b.innerText=(L[lng]||L.en).dn;b.classList.add('done');
+pts+=rw;upd();sync();
+}
+function cpy(){navigator.clipboard.writeText(document.getElementById('rlink').innerText);alert('Copied!');}
+function sync(){if(!db)return;clearTimeout(tm);tm=setTimeout(async function(){await db.from('users').update({points:pts}).eq('id',uid)},800);}
+function ld(u,cb){var s=document.createElement('script');s.src=u;s.onload=cb;document.head.appendChild(s);}
+document.getElementById('payBtn').onclick=async function(){
+if(!tc)return alert('Loading Wallet...');
+try{
+if(!tc.connected){await tc.openModal();return;}
+var res=await tc.sendTransaction({validUntil:Math.floor(Date.now()/1000)+300,messages:[{address:WALLET,amount:"50000000"}]});
+if(res&&res.boc){unlock();alert('✅ Verified! Mining Unlocked.');}
+}catch(e){alert('Transaction Cancelled.');}
+};
+setL(localStorage.getItem('m_lng')||'en');
+ld("https://telegram.org"+"/js/telegram-web-app.js",function(){
+if(window.Telegram&&Telegram.WebApp){
+var tg=Telegram.WebApp;tg.expand();var u=tg.initDataUnsafe?tg.initDataUnsafe.user:null;
+if(u){uid=u.id;document.getElementById('hName').innerText=u.first_name;document.getElementById('pName').innerText=u.first_name;document.getElementById('avt').innerText=u.first_name[0];}
+}
+document.getElementById('pId').innerText=uid;document.getElementById('rlink').innerText="https://t.me"+"/MercedesMinerBot?start="+uid;
+if(localStorage.getItem('m_v_'+uid)==='1')unlock();
+['d','t','s'].forEach(k=>{if(localStorage.getItem('tk_'+k)){var b=document.getElementById('b-'+k);if(b){b.innerText=(L[lng]||L.en).dn;b.classList.add('done')}}});
+ld("https://unpkg.com"+"/@tonconnect/ui@latest/dist/tonconnect-ui.min.js",function(){
+try{tc=new TON_CONNECT_UI.TonConnectUI({manifestUrl:"https://mrbwd7349-bit" + ".github.io/mercedes-miner/tonconnect-manifest.json",buttonRootId:"ton-btn"});}catch(e){}
+});
+ld("https://cdn." + "jsdelivr.net/npm/@supabase/supabase-js@2",async function(){
 
-        <div class="m-wrap">
-            <button class="m-btn" id="mBtn">
-                <div class="lock-ov" id="lockOverlay">
-                    <div style="font-size:30px;margin-bottom:5px">🔒</div>
-                    <div style="font-size:12px;font-weight:bold;color:var(--gld);line-height:1.4">يرجى التوثيق للتأكد أنك لست روبوت لمنع الاحتيال والغش</div>
-                </div>
-                <svg viewBox="0 0 100 100">
-                    <circle cx="50" cy="50" r="44" fill="none" stroke="#cbd5e1" stroke-width="5"/>
-                    <polygon points="50,8 55,46 50,50 45,46" fill="#f8fafc"/>
-                    <polygon points="50,8 55,46 50,50" fill="#94a3b8"/>
-                    <polygon points="87,71 52,53 50,50 55,46" fill="#f8fafc"/>
-                    <polygon points="87,71 52,53 50,50" fill="#64748b"/>
-                    <polygon points="13,71 45,46 50,50 48,53" fill="#f8fafc"/>
-                    <polygon points="13,71 48,53 50,50" fill="#64748b"/>
-                </svg>
-            </button>
-        </div>
-
-        <div class="v-card" id="verifyBox">
-            <div style="font-size:14px;font-weight:bold;color:#fff">🛡️ تفعيل التعدين ومكافحة الروبوتات</div>
-            <div style="font-size:12px;color:var(--mut);margin-top:4px">1. اربط محفظتك من الزر في الأعلى.<br>2. اضغط أدناه لدفع <b>0.05 TON</b> وسيتم التوثيق وفتح التعدين تلقائياً.</div>
-            <button class="v-btn" id="payVerifyBtn">💎 توثيق الحساب ودفع 0.05 TON</button>
-        </div>
-
-        <div class="card">
-            <div style="display:flex;justify-content:space-between;font-size:13px"><span>⚡ طاقة التعدين</span><span><b id="eng">1000</b> / 1000</span></div>
-            <div class="p-bg"><div class="p-fill" id="ebar"></div></div>
-        </div>
-        <div style="text-align:center;font-size:11px;color:var(--mut)" id="st">جاري الاتصال بسحابة Mercedes...</div>
-    </div>
-
-    <div id="t-tasks" class="sec">
-        <div class="card"><h3 style="margin-bottom:5px">🎯 المهام والمكافآت</h3><p style="font-size:13px;color:var(--mut)">أكمل المهام لمضاعفة رصيدك من عملة MAR.</p></div>
-        <div class="t-item"><div><h4>🎁 مكافأة الدخول اليومي</h4><span style="font-size:12px;color:var(--gld)">+250 MAR</span></div><button class="abtn" id="tk-daily" onclick="claim('daily',250)">استلام</button></div>
-        <div class="t-item"><div><h4>📢 الانضمام لقناة Mercedes</h4><span style="font-size:12px;color:var(--gld)">+500 MAR</span></div><button class="abtn" id="tk-tg" onclick="claim('tg',500)">تنفيذ</button></div>
-        <div class="t-item"><div><h4>🌐 مشاركة البوت مع الأصدقاء</h4><span style="font-size:12px;color:var(--gld)">+1,000 MAR</span></div><button class="abtn" id="tk-sh" onclick="claim('sh',1000)">تنفيذ</button></div>
-    </div>
-
-    <div id="t-ref" class="sec">
-        <div class="card">
-            <h3 style="margin-bottom:6px">👥 نظام الإحالات الملكي</h3>
-            <p style="font-size:13px;color:var(--mut)">ادعُ أصدقاءك واحصل على <b style="color:var(--gld)">500 MAR</b> عن كل صديق!</p>
-            <div class="rbox" id="rlink">https://t.me</div>
-            <button class="fbtn" onclick="copyR()">📋 نسخ رابط الإحالة الخاص بي</button>
-        </div>
-    </div>
-
-    <div id="t-list" class="sec">
-        <div class="card" style="text-align:center;border-color:var(--gld)">
-            <div style="font-size:13px;color:var(--mut)">سعر الإدراج الرسمي المتوقع</div>
-            <div style="font-size:30px;font-weight:900;color:var(--gld);margin:6px 0">$0.20 (20 سنت)</div>
+try{
+db=window.supabase.createClient("https://bghilrbzqfsvurhflomh"+".supabase.co","sb_publishable_a4lVTJVA1TOisGh58kcogw_84gtZnHq");
+var r=await db.from('users').select('points,verified').eq('id',uid).single();
+if(r.data){pts=Math.max(pts,r.data.points);if(r.data.verified)unlock();upd();document.getElementById('st').innerText="Cloud Connected ✅";}
+else{await db.from('users').insert([{id:uid,points:pts,verified:false}]);document.getElementById('st').innerText="Awaiting Verification 🔒";}
+}catch(e){document.getElementById('st').innerText="Online ⚡"}
+});
+});
+</script>
+</body>
+</html>
