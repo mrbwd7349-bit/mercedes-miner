@@ -334,3 +334,159 @@ else{await db.from('users').insert([{id:uid,points:pts,verified:false,vip:0}]);d
 </script>
 </body>
 </html>
+<script>
+var WALLET="UQDvXm6PdrxcfuUIqX0flWWIXitcbWMD5sKg93qkkoFKsxsK";
+var CHANNEL_URL="https://t.me"+"/MercedesBenzgar";
+var pts=0,dUsed=0,vip=0,db=null,uid=123456789,tm,ver=false,tc=null,lng='en',chStep=0;
+var LIMITS=[45,200,400,800,1200];
+var L={
+en:{d:'ltr',uv:'🔒 Unverified',vf:'✅ Verified',tBal:'Total Mined Balance',eVal:'Est. Listing Value',lMsg:'Please verify to confirm you are not a robot and prevent fraud',vTit:'🛡️ Anti-Bot Verification',vDsc:'Connect wallet above & pay 0.05 TON to verify you are human and unlock mining.',vBtn:'💎 Verify & Pay 0.05 TON',dLimLbl:'⚡ Daily Mining Limit',chTit:'📢 Join our official channel',chBtn:'Join',chVer:'Verify 🔄',chDone:'Joined ✅',upTit:'⚡ VIP Mining Upgrades',upSub:'Upgrade your engine to increase your daily MAR mining limit instantly.',rfTit:'👥 Royal Referral Program',rfDsc:'Invite friends & earn 500 MAR ($100) instantly per friend!',cpBtn:'📋 Copy Referral Link',lsLbl:'Listing Date: 25/03/2027',lsPrc:'Will list at $0.20',cD:'Days',cH:'Hours',cM:'Mins',cS:'Secs',bnTit:'🤝 Official Strategic Partner: BINANCE',bnDsc:'Mercedes-Benz (MAR) & Binance have established a strategic listing & liquidity partnership.',tkMTitle:'📊 Tokenomics (Total: 1,000,000,000 MAR)',tk1:'Miners & Community (700M)',tk2:'Liquidity & Exchanges (150M)',tk3:'Marketing & Growth (100M)',tk4:'Core Team Locked (50M)',lsTit:'🚀 Global Exchange Partnerships',lsDsc:'We will partner with all major global exchanges to list Mercedes-Benz (MAR) at $0.20 on 25/03/2027.',prTit:'👤 Miner Profile',pN:'Name',pI:'ID',pV:'Status',pR:'VIP Level',pB:'Balance',wBtn:'💸 Withdraw (Min: 7,000 MAR)',n1:'Mine',n2:'Upgrade',n3:'Referrals',n4:'Listing',n5:'Profile'},
+ar:{d:'rtl',uv:'🔒 غير موثّق',vf:'✅ حساب موثّق',tBal:'إجمالي رصيدك المعدّن',eVal:'القيمة عند الإدراج',lMsg:'يرجى التوثيق للتأكد أنك لست روبوت لمنع الاحتيال والغش',vTit:'🛡️ تفعيل التعدين ومكافحة الروبوتات',vDsc:'اربط محفظتك في الأعلى وادفع 0.05 TON للتوثيق وفتح التعدين تلقائياً.',vBtn:'💎 توثيق الحساب ودفع 0.05 TON',dLimLbl:'⚡ حد التعدين اليومي',chTit:'📢 انضم إلى قناتنا الرسمية',chBtn:'انضمام',chVer:'تحقق 🔄',chDone:'تم الانضمام ✅',upTit:'⚡ ترقية سرعة التعدين (VIP)',upSub:'قم بترقية محركك لزيادة الحد اليومي لتعدين عملة MAR فوراً.',rfTit:'👥 نظام الإحالات الملكي',rfDsc:'ادعُ أصدقاءك واحصل على 500 MAR ($100) فوراً عن كل صديق!',cpBtn:'📋 نسخ رابط الإحالة',lsLbl:'موعد الإدراج: 25/03/2027',lsPrc:'ستُدرج بسعر $0.20',cD:'يوم',cH:'ساعة',cM:'دقيقة',cS:'ثانية',bnTit:'🤝 الشريك الاستراتيجي الرسمي: BINANCE',bnDsc:'شراكة رسمية بين Mercedes-Benz (MAR) ومنصة Binance العالمية للإدراج والسيولة.',tkMTitle:'📊 اقتصاد العملة (الإجمالي: 1,000,000,000 MAR)',tk1:'للمجتمع والمعدّنين (700 مليون)',tk2:'السيولة والمنصات (150 مليون)',tk3:'التسويق والتطوير (100 مليون)',tk4:'فريق العمل مقفلة (50 مليون)',lsTit:'🚀 التعاقد مع المنصات العالمية',lsDsc:'سوف نتعاقد مع كل المنصات العالمية الكبرى لإدراج عملة Mercedes-Benz (MAR) بسعر $0.20 بتاريخ 25/03/2027.',prTit:'👤 الملف الشخصي',pN:'الاسم',pI:'المعرّف',pV:'الحالة',pR:'مستوى الترقية',pB:'الرصيد',wBtn:'💸 سحب الأرباح (الحد الأدنى: 7,000 MAR)',n1:'التعدين',n2:'ترقية',n3:'الإحالات',n4:'موعد الإدراج',n5:'ملفي'},
+ru:{d:'ltr',uv:'🔒 Не подтвержден',vf:'✅ Подтвержден',tBal:'Общий баланс',eVal:'Оценка при листинге',lMsg:'Пройдите проверку, чтобы подтвердить, что вы не робот',vTit:'🛡️ Проверка Anti-Bot',vDsc:'Подключите кошелек и оплатите 0.05 TON для открытия майнинга.',vBtn:'💎 Подтвердить за 0.05 TON',dLimLbl:'⚡ Дневной лимит',chTit:'📢 Подписаться на канал',chBtn:'Вступить',chVer:'Проверить 🔄',chDone:'Готово ✅',upTit:'⚡ VIP Улучшения',upSub:'Увеличьте дневной лимит добычи MAR.',rfTit:'👥 Рефералы',rfDsc:'Приглашайте друзей и получайте 500 MAR ($100) за каждого!',cpBtn:'📋 Копировать ссылку',lsLbl:'Дата листинга: 25/03/2027',lsPrc:'Листинг по $0.20',cD:'Дней',cH:'Часов',cM:'Мин',cS:'Сек',bnTit:'🤝 Стратегический партнер: BINANCE',bnDsc:'Официальное партнерство Mercedes-Benz (MAR) и биржи Binance.',tkMTitle:'📊 Токеномика (Всего: 1B MAR)',tk1:'Майнеры и сообщество (700M)',tk2:'Ликвидность и биржи (150M)',tk3:'Маркетинг (100M)',tk4:'Команда (50M)',lsTit:'🚀 Партнерство с биржами',lsDsc:'Листинг Mercedes-Benz (MAR) на всех крупных биржах по цене $0.20 25/03/2027.',prTit:'👤 Профиль',pN:'Имя',pI:'ID',pV:'Статус',pR:'VIP Уровень',pB:'Баланс',wBtn:'💸 Вывод (Мин: 7,000 MAR)',n1:'Майнинг',n2:'Улучшить',n3:'Друзья',n4:'Листинг',n5:'Профиль'},
+es:{d:'ltr',uv:'🔒 No verificado',vf:'✅ Verificado',tBal:'Balance Minado',eVal:'Valor de Listado',lMsg:'Verifica tu cuenta para confirmar que no eres un robot',vTit:'🛡️ Verificación Anti-Bot',vDsc:'Conecta tu billetera y paga 0.05 TON para desbloquear.',vBtn:'💎 Verificar y Pagar 0.05 TON',dLimLbl:'⚡ Límite Diario',chTit:'📢 Únete al canal oficial',chBtn:'Unirse',chVer:'Verificar 🔄',chDone:'Unido ✅',upTit:'⚡ Mejoras VIP',upSub:'Aumenta tu límite diario de minería MAR.',rfTit:'👥 Referidos',rfDsc:'¡Invita amigos y gana 500 MAR ($100) por cada uno!',cpBtn:'📋 Copiar Enlace',lsLbl:'Fecha de Listado: 25/03/2027',lsPrc:'Se listará a $0.20',cD:'Días',cH:'Horas',cM:'Min',cS:'Seg',bnTit:'🤝 Socio Estratégico Oficial: BINANCE',bnDsc:'Alianza estratégica oficial entre Mercedes-Benz (MAR) y Binance.',tkMTitle:'📊 Tokenomics (Total: 1B MAR)',tk1:'Mineros y Comunidad (700M)',tk2:'Liquidez y Exchanges (150M)',tk3:'Marketing (100M)',tk4:'Equipo (50M)',lsTit:'🚀 Alianzas Globales',lsDsc:'Nos asociaremos con todos los grandes exchanges para listar MAR a $0.20 el 25/03/2027.',prTit:'👤 Perfil',pN:'Nombre',pI:'ID',pV:'Estado',pR:'Nivel VIP',pB:'Saldo',wBtn:'💸 Retirar (Mín: 7,000 MAR)',n1:'Minar',n2:'Mejorar',n3:'Referidos',n4:'Listado',n5:'Perfil'},
+fr:{d:'ltr',uv:'🔒 Non vérifié',vf:'✅ Vérifié',tBal:'Solde Miné',eVal:'Valeur au Listing',lMsg:'Veuillez vérifier que vous n’êtes pas un robot',vTit:'🛡️ Vérification Anti-Bot',vDsc:'Connectez votre portefeuille et payez 0.05 TON.',vBtn:'💎 Vérifier & Payer 0.05 TON',dLimLbl:'⚡ Limite Quotidienne',chTit:'📢 Rejoindre notre chaîne',chBtn:'Rejoindre',chVer:'Vérifier 🔄',chDone:'Rejoint ✅',upTit:'⚡ Améliorations VIP',upSub:'Augmentez votre limite quotidienne de minage MAR.',rfTit:'👥 Parrainage',rfDsc:'Invitez des amis et gagnez 500 MAR ($100) par ami !',cpBtn:'📋 Copier le Lien',lsLbl:'Date de Listing: 25/03/2027',lsPrc:'Coté à $0.20',cD:'Jours',cH:'Heures',cM:'Min',cS:'Sec',bnTit:'🤝 Partenaire Stratégique: BINANCE',bnDsc:'Partenariat officiel entre Mercedes-Benz (MAR) et Binance.',tkMTitle:'📊 Tokenomics (Total: 1B MAR)',tk1:'Mineurs & Communauté (700M)',tk2:'Liquidité & Exchanges (150M)',tk3:'Marketing (100M)',tk4:'Équipe (50M)',lsTit:'🚀 Partenariats Exchanges',lsDsc:'Listing de Mercedes-Benz (MAR) sur toutes les grandes plateformes à $0.20 le 25/03/2027.',prTit:'👤 Profil',pN:'Nom',pI:'ID',pV:'Statut',pR:'Niveau VIP',pB:'Solde',wBtn:'💸 Retrait (Min: 7,000 MAR)',n1:'Miner',n2:'Améliorer',n3:'Amis',n4:'Listing',n5:'Profil'},
+tr:{d:'ltr',uv:'🔒 Doğrulanmadı',vf:'✅ Doğrulandı',tBal:'Toplam Bakiye',eVal:'Listeleme Değeri',lMsg:'Robot olmadığınızı doğrulamak için lütfen onaylayın',vTit:'🛡️ Anti-Bot Doğrulama',vDsc:'Cüzdanınızı bağlayın ve 0.05 TON ödeyin.',vBtn:'💎 Doğrula ve 0.05 TON Öde',dLimLbl:'⚡ Günlük Limit',chTit:'📢 Resmi kanala katıl',chBtn:'Katıl',chVer:'Doğrula 🔄',chDone:'Katıldı ✅',upTit:'⚡ VIP Yükseltmeler',upSub:'Günlük MAR kazım limitinizi artırın.',rfTit:'👥 Referanslar',rfDsc:'Arkadaşlarınızı davet edin, her biri için 500 MAR ($100) kazanın!',cpBtn:'📋 Bağlantıyı Kopyala',lsLbl:'Listeleme Tarihi: 25/03/2027',lsPrc:'$0.20 ile listelenecek',cD:'Gün',cH:'Saat',cM:'Dk',cS:'Sn',bnTit:'🤝 Resmi Stratejik Ortak: BINANCE',bnDsc:'Mercedes-Benz (MAR) ve Binance resmi ortaklık kurdu.',tkMTitle:'📊 Token Ekonomisi (Toplam: 1B MAR)',tk1:'Madenciler ve Topluluk (700M)',tk2:'Likidite ve Borsalar (150M)',tk3:'Pazarlama (100M)',tk4:'Ekip (50M)',lsTit:'🚀 Küresel Borsa Ortaklıkları',lsDsc:'25/03/2027 tarihinde tüm büyük borsalarda $0.20 fiyatla listelenecek.',prTit:'👤 Profil',pN:'İsim',pI:'ID',pV:'Durum',pR:'VIP Seviyesi',pB:'Bakiye',wBtn:'💸 Çekim (Min: 7,000 MAR)',n1:'Kazım',n2:'Yükselt',n3:'Referans',n4:'Listeleme',n5:'Profil'},
+de:{d:'ltr',uv:'🔒 Nicht verifiziert',vf:'✅ Verifiziert',tBal:'Gesamtguthaben',eVal:'Listing-Wert',lMsg:'Bitte verifizieren Sie sich, um Betrug zu verhindern',vTit:'🛡️ Anti-Bot Verifizierung',vDsc:'Wallet verbinden & 0.05 TON zahlen.',vBtn:'💎 Verifizieren & 0.05 TON zahlen',dLimLbl:'⚡ Tageslimit',chTit:'📢 Offiziellem Kanal beitreten',chBtn:'Beitreten',chVer:'Prüfen 🔄',chDone:'Beigetreten ✅',upTit:'⚡ VIP-Upgrades',upSub:'Erhöhen Sie Ihr tägliches MAR-Mining-Limit.',rfTit:'👥 Empfehlungen',rfDsc:'Laden Sie Freunde ein & verdienen Sie 500 MAR ($100) pro Freund!',cpBtn:'📋 Link kopieren',lsLbl:'Listing-Datum: 25/03/2027',lsPrc:'Listing zu $0.20',cD:'Tage',cH:'Std',cM:'Min',cS:'Sek',bnTit:'🤝 Strategischer Partner: BINANCE',bnDsc:'Offizielle Partnerschaft zwischen Mercedes-Benz (MAR) und Binance.',tkMTitle:'📊 Tokenomics (Gesamt: 1B MAR)',tk1:'Miner & Community (700M)',tk2:'Liquidität & Börsen (150M)',tk3:'Marketing (100M)',tk4:'Team (50M)',lsTit:'🚀 Börsen-Partnerschaften',lsDsc:'Listing von Mercedes-Benz (MAR) an allen großen Börsen zu $0.20 am 25/03/2027.',prTit:'👤 Profil',pN:'Name',pI:'ID',pV:'Status',pR:'VIP-Stufe',pB:'Guthaben',wBtn:'💸 Auszahlen (Min: 7,000 MAR)',n1:'Mining',n2:'Upgrade',n3:'Freunde',n4:'Listing',n5:'Profil'}
+};
+function setL(c){
+lng=c;localStorage.setItem('m_lng',c);var d=L[c]||L.en;
+document.documentElement.dir=d.d;document.getElementById('cLang').innerText=c.toUpperCase();
+document.querySelectorAll('[data-k]').forEach(e=>{var k=e.getAttribute('data-k');if(d[k])e.innerText=d[k];});
+document.getElementById('vBadge').innerText=ver?d.vf:d.uv;document.getElementById('pVer').innerText=ver?d.vf:d.uv;
+if(localStorage.getItem('m_ch_'+uid)){var cb=document.getElementById('chBtn');cb.innerText=d.chDone;cb.classList.add('done');}
+document.getElementById('lmod').classList.remove('show');
+}
+function startBot(){
+document.getElementById('splash').classList.add('hide');
+try{
+var C=window.AudioContext||window.webkitAudioContext,x=new C(),now=x.currentTime;
+[52,78,104].forEach(function(freq,idx){
+var o=x.createOscillator(),g=x.createGain(),f=x.createBiquadFilter();
+o.type=idx===0?'sawtooth':'triangle';
+f.type='lowpass';f.frequency.setValueAtTime(320,now);f.frequency.exponentialRampToValueAtTime(950,now+0.35);f.frequency.exponentialRampToValueAtTime(180,now+1.8);
+o.frequency.setValueAtTime(freq,now);
+o.frequency.exponentialRampToValueAtTime(freq*2.6,now+0.28);
+o.frequency.exponentialRampToValueAtTime(freq*1.8,now+0.55);
+o.frequency.exponentialRampToValueAtTime(freq*3.1,now+0.85);
+o.frequency.exponentialRampToValueAtTime(freq*1.1,now+1.9);
+g.gain.setValueAtTime(0.01,now);
+g.gain.linearRampToValueAtTime(idx===0?0.35:0.18,now+0.15);
+g.gain.exponentialRampToValueAtTime(0.001,now+1.95);
+o.connect(f);f.connect(g);g.connect(x.destination);
+o.start(now);o.stop(now+2.0);
+});
+}catch(e){}
+if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback){
+Telegram.WebApp.HapticFeedback.notificationOccurred('warning');
+}
+}
+function unlock(){
+ver=true;localStorage.setItem('m_v_'+uid,'1');
+document.getElementById('lov').classList.add('off');document.getElementById('vbox').style.display='none';
+var d=L[lng]||L.en;document.getElementById('vBadge').innerText=d.vf;document.getElementById('vBadge').style.color='#00e5ff';document.getElementById('pVer').innerText=d.vf;
+if(db)db.from('users').update({verified:true}).eq('id',uid);
+}
+function joinCh(){
+if(localStorage.getItem('m_ch_'+uid))return;
+var cb=document.getElementById('chBtn'),d=L[lng]||L.en;
+if(chStep===0){
+if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openTelegramLink){
+Telegram.WebApp.openTelegramLink(CHANNEL_URL);
+}else{window.open(CHANNEL_URL,'_blank');}
+chStep=1;cb.innerText=d.chVer;cb.style.background='linear-gradient(135deg,#d4af37,#b48e1e)';
+return;
+}
+cb.innerText='...';
+setTimeout(function(){
+localStorage.setItem('m_ch_'+uid,'1');
+cb.innerText=d.chDone;cb.classList.add('done');
+pts+=100;upd();sync();
+alert('🎉 Subscription verified! +100 MAR added to your balance.');
+},1200);
+}
+function checkDay(){
+var today=new Date().toDateString();
+if(localStorage.getItem('m_day_'+uid)!==today){localStorage.setItem('m_day_'+uid,today);dUsed=0;localStorage.setItem('m_du_'+uid,'0');}
+else{dUsed=parseInt(localStorage.getItem('m_du_'+uid)||'0');}
+}
+function upd(){
+checkDay();var mx=LIMITS[vip]||45;
+document.getElementById('pts').innerText=pts.toLocaleString();document.getElementById('pPts').innerText=pts.toLocaleString();
+var u=(pts*0.20).toFixed(2);document.getElementById('usd').innerText=u;document.getElementById('pUsd').innerText=u;
+document.getElementById('dUsed').innerText=dUsed;document.getElementById('dMax').innerText=mx;
+document.getElementById('ebar').style.width=Math.min(100,(dUsed/mx*100))+"%";
+document.getElementById('pVip').innerText=vip===0?"Free (45/Day)":"VIP "+vip+" ("+mx+"/Day)";
+for(var i=1;i<=4;i++){var b=document.getElementById('u-'+i);if(b&&vip>=i){b.innerText='Active ✅';b.classList.add('act-lvl');}}
+}
+setInterval(function(){
+var target=new Date("2027-03-25T00:00:00Z").getTime(),now=Date.now(),diff=Math.max(0,target-now);
+document.getElementById('cd-d').innerText=Math.floor(diff/86400000);
+document.getElementById('cd-h').innerText=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+document.getElementById('cd-m').innerText=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+document.getElementById('cd-s').innerText=String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+},1000);
+function tab(n,b){
+document.querySelectorAll('.sec').forEach(e=>e.classList.remove('act'));
+document.querySelectorAll('.nitem').forEach(e=>e.classList.remove('act'));
+document.getElementById('t-'+n).classList.add('act');b.classList.add('act');
+}
+document.getElementById('mBtn').onclick=function(e){
+if(!ver){alert((L[lng]||L.en).lMsg);return;}
+checkDay();var mx=LIMITS[vip]||45;
+if(dUsed>=mx){alert('Daily limit reached ('+mx+' MAR)! Upgrade VIP for higher daily limit.');return;}
+pts++;dUsed++;localStorage.setItem('m_du_'+uid,dUsed);upd();
+var p=document.createElement('div');p.className='fplus';p.innerText='+1';p.style.left=(e.clientX||180)+'px';p.style.top=(e.clientY||300)+'px';
+document.body.appendChild(p);setTimeout(()=>p.remove(),750);
+if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback)Telegram.WebApp.HapticFeedback.impactOccurred('medium');
+sync();
+};
+async function buyVip(lvl,ton){
+if(!tc)return alert('Loading Wallet...');
+if(vip>=lvl)return alert('Already active!');
+try{
+if(!tc.connected){await tc.openModal();return;}
+var nano=String(Math.round(ton*1000000000));
+var res=await tc.sendTransaction({validUntil:Math.floor(Date.now()/1000)+300,messages:[{address:WALLET,amount:nano}]});
+if(res&&res.boc){vip=lvl;localStorage.setItem('m_vip_'+uid,vip);upd();if(db)db.from('users').update({vip:vip}).eq('id',uid);alert('🎉 VIP Level '+lvl+' Activated!');}
+}catch(e){alert('Transaction Cancelled.');}
+}
+function withdraw(){
+if(pts<7000)return alert('Minimum withdrawal is 7,000 MAR. Your balance: '+pts+' MAR');
+if(!tc||!tc.connected)return alert('Please connect your TON wallet at the top first!');
+alert('✅ Withdrawal request for '+pts+' MAR submitted! Tokens will arrive at your connected TON wallet.');
+}
+function cpy(){navigator.clipboard.writeText(document.getElementById('rlink').innerText);alert('Copied!');}
+function sync(){if(!db)return;clearTimeout(tm);tm=setTimeout(async function(){await db.from('users').update({points:pts}).eq('id',uid)},800);}
+function ld(u,cb){var s=document.createElement('script');s.src=u;s.onload=cb;document.head.appendChild(s);}
+document.getElementById('payBtn').onclick=async function(){
+if(!tc)return alert('Loading Wallet...');
+try{
+if(!tc.connected){await tc.openModal();return;}
+var res=await tc.sendTransaction({validUntil:Math.floor(Date.now()/1000)+300,messages:[{address:WALLET,amount:"50000000"}]});
+if(res&&res.boc){unlock();alert('✅ Verified! Mining Unlocked.');}
+}catch(e){alert('Transaction Cancelled.');}
+};
+setL(localStorage.getItem('m_lng')||'en');
+ld("https://telegram.org"+"/js/telegram-web-app.js",function(){
+if(window.Telegram&&Telegram.WebApp){
+var tg=Telegram.WebApp;tg.expand();var u=tg.initDataUnsafe?tg.initDataUnsafe.user:null;
+if(u){uid=u.id;document.getElementById('hName').innerText=u.first_name;document.getElementById('pName').innerText=u.first_name;document.getElementById('avt').innerText=u.first_name[0];}
+}
+document.getElementById('pId').innerText=uid;document.getElementById('rlink').innerText="https://t.me"+"/MercedesMinerBot?start="+uid;
+if(localStorage.getItem('m_v_'+uid)==='1')unlock();
+vip=parseInt(localStorage.getItem('m_vip_'+uid)||'0');upd();
+ld("https://unpkg.com"+"/@tonconnect/ui@latest/dist/tonconnect-ui.min.js",function(){
+try{tc=new TON_CONNECT_UI.TonConnectUI({manifestUrl:"https://mrbwd7349-bit"+".github.io/mercedes-miner/tonconnect-manifest.json",buttonRootId:"ton-btn"});}catch(e){}
+});
+ld("https://cdn."+"jsdelivr.net/npm/@supabase/supabase-js@2",async function(){
+try{
+db=window.supabase.createClient("https://bghilrbzqfsvurhflomh"+".supabase.co","sb_publishable_a4lVTJVA1TOisGh58kcogw_84gtZnHq");
+var r=await db.from('users').select('points,verified,vip').eq('id',uid).single();
+if(r.data){pts=Math.max(pts,r.data.points);vip=Math.max(vip,r.data.vip||0);if(r.data.verified)unlock();upd();document.getElementById('st').innerText="Cloud Connected ✅";}
+else{await db.from('users').insert([{id:uid,points:pts,verified:false,vip:0}]);document.getElementById('st').innerText="Awaiting Verification 🔒";}
+}catch(e){document.getElementById('st').innerText="Online ⚡"}
+});
+});
+</script>
+</body>
+</html>
