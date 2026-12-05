@@ -265,7 +265,12 @@ function joinCh(){
 if(localStorage.getItem('m_ch_'+uid))return;
 var cb=document.getElementById('chBtn'),d=L[lng]||L.en;
 if(chStep===0){
-window.location.href=CHANNEL_URL;
+var link="https://t.me" + "/MercedesBenzgar";
+if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openTelegramLink){
+Telegram.WebApp.openTelegramLink(link);
+}else{
+window.location.href="tg://resolve?domain=MercedesBenzgar";
+}
 chStep=1;cb.innerText=d.chVer;cb.style.background='linear-gradient(135deg,#d4af37,#b48e1e)';
 return;
 }
@@ -274,7 +279,7 @@ setTimeout(function(){
 localStorage.setItem('m_ch_'+uid,'1');
 cb.innerText=d.chDone;cb.classList.add('done');
 pts+=100;upd();sync();
-alert('🎉 Subscription verified! +100 MAR added to your balance.');
+alert('🎉 Subscription verified! +100 MAR added.');
 },1200);
 }
 function checkDay(){
